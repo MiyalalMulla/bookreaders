@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --animate-candle-flicker: candle-flicker 4s infinite ease-in-out;
+  --animate-fireplace-pulse: fireplace-pulse 6s infinite ease-in-out;
+
+  @keyframes candle-flicker {
+    0%, 100% { opacity: 0.98; filter: brightness(0.99); }
+    15% { opacity: 0.96; filter: brightness(0.97); }
+    30% { opacity: 0.99; filter: brightness(1.0); }
+    45% { opacity: 0.97; filter: brightness(0.98); }
+    60% { opacity: 1.02; filter: brightness(1.02); }
+    75% { opacity: 0.98; filter: brightness(0.99); }
+    90% { opacity: 0.96; filter: brightness(0.97); }
+  }
+  
+  @keyframes fireplace-pulse {
+    0%, 100% { opacity: 0.97; filter: brightness(0.97); }
+    33% { opacity: 1.02; filter: brightness(1.02); }
+    66% { opacity: 0.95; filter: brightness(0.95); }
+  }
+}
+
+/* Override standard HTML/body configuration from templates */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: left !important;
+  border-inline: none !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .animate-candle-flicker,
+  .animate-fireplace-pulse {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* Subtle page turning transition */
+.page-transition {
+  transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+}
+
+/* Elegant scrollbar styling for atmosphere */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
