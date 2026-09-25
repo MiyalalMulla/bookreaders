@@ -29,8 +29,8 @@
 
 ```bash
 # Clone repository
-git clone https://github.com/<your-username>/bookreader.git
-cd bookreader
+git clone https://github.com/MiyalalMulla/bookreaders.git
+cd bookreaders
 
 # Install dependencies
 npm install
