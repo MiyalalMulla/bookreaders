@@ -1,12 +1,12 @@
 # 📖 Cozy Book Reader
 
-> A private, local-first PDF book reader with realistic 3D page flip effects, ambient soundscapes, atmospheric lighting, and text-to-speech audiobook narration. Built with **React 19**, **Vite**, **Tailwind CSS v4**, and **PDF.js**. Works as both a **standalone website** and a **Chrome Extension (Manifest V3)**.
+> A private, local-first PDF book reader with realistic 3D page flip effects, ambient soundscapes, atmospheric lighting, and text-to-speech audiobook narration. Built with **React 19**, **Vite**, **Tailwind CSS v4**, and **PDF.js**.
 
 ---
 
 ## ✨ Features
 
-- 📚 **Realistic 3D Page Flip**: Interactive flipbook experience powered by `react-pageflip` with directional paper audio effects.
+- 📚 **Realistic 3D Page Flip**: Interactive flipbook experience powered by `react-pageflip` with directional acoustic paper audio effects.
 - 📜 **Continuous Scroll & Two-Page Spread**: Flexible reading layouts optimized for both desktop and mobile screens.
 - 🔒 **100% Private & Local-First**: Books, bookmarks, and reading progress are stored entirely on your device using IndexedDB. No servers, no tracking, no external uploads.
 - ☕ **Ambient Soundscapes**: Procedural background audio (Rain, Coffee Shop, Forest, Fireplace, Ocean Waves, White Noise) using the Web Audio API.
@@ -14,7 +14,7 @@
 - 🎧 **Audiobook / Text-to-Speech (TTS)**: Built-in voice narration with sentence-level highlighting and configurable reading speeds.
 - 🎨 **Reading Themes & Typography**: Multiple handcrafted color themes (Paper, Ivory, Sepia, Reading Lamp, Night, AMOLED) with customizable fonts, line heights, and margins.
 - 📑 **Table of Contents, Bookmarks & Search**: In-document full-text search, outline jump navigation, and quick bookmarks.
-- 🔌 **Dual Target (Website + Chrome Extension MV3)**: Single unified codebase that builds both a production web app and a fully compliant Chrome Extension with offline WebAssembly decoders (JBIG2/JPEG2000).
+- 🚀 **Offline-Ready Decoders**: Mozilla PDF.js bundled with offline JBIG2/OpenJPEG decoders, standard fonts, and CMaps.
 
 ---
 
@@ -45,33 +45,12 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ---
 
-## 📦 Build Targets
+## 📦 Production Build
 
-### 1. Build Website
 ```bash
 npm run build
 ```
 Outputs standard web production build to `dist/`.
-
-### 2. Build Chrome Extension (Manifest V3)
-```bash
-npm run build:extension
-```
-Outputs Chrome Extension build to `extension-dist/`.
-
----
-
-## 🧩 Installing as a Chrome Extension
-
-1. Run the extension build:
-   ```bash
-   npm run build:extension
-   ```
-2. Open Google Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked**.
-5. Select the `extension-dist` (or `dist`) folder.
-6. Click the **Cozy Book Reader** extension icon to launch your reading environment in a full-screen dedicated tab!
 
 ---
 
@@ -91,8 +70,7 @@ Outputs Chrome Extension build to `extension-dist/`.
 ## 📁 Project Structure
 
 ```text
-bookreader/
-├── extension/             # Chrome Extension Manifest V3 configuration & background worker
+bookreaders/
 ├── public/
 │   ├── pdfjs/             # Bundled offline decoders (WASM, fonts, cmaps, ICCs)
 │   └── sounds/            # Page-flip audio samples
@@ -105,11 +83,12 @@ bookreader/
 │   │   ├── Library/       # Book library, uploads, & context menus
 │   │   ├── LightingEffects/# Atmospheric screen lighting overlays
 │   │   ├── ReadingSettings/# Themes, typography & sound drawers
+│   │   ├── Shop/          # Book explore & sample library
 │   │   └── TableOfContents/# TOC and bookmarks sidebar
 │   ├── engines/           # PDF, Audio, Ambient, Lighting & DB engines
 │   ├── stores/            # Global Reader state & persistent settings
 │   ├── themes/            # Typography and color palettes
-│   └── utils/             # Runtime environment detectors (Web vs Extension)
+│   └── utils/             # Runtime environment detectors
 ├── package.json
 └── vite.config.js
 ```
